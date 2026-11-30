@@ -75,253 +75,309 @@ The VPN router and provider management planes were not hardened in this sprint. 
 
 The lab is local, uses synthetic data and costs $0. Screenshots are genuine user-supplied captures; failed and intermediate states are retained explicitly.
 
+## Live simulation walkthrough
+
+A Houston-server-to-Brno-workstation simulation was added after the initial VPN validation. An early inbound capture at R-BRNO-VPN-01 displayed the WAN endpoint addresses, ESP protocol 50, and encrypted data, but its OSI explanation explicitly reported no matching SPI and dropped that packet. The cause was not established. Fresh realtime tests then passed in both directions. A fresh simulation Event List showed delivery to PC-BRNO-01 and the return path to SRV-HOU-INV-01.
+
+At PC-BRNO-01, the OSI view shows an inbound ICMP type 8 request from 10.10.60.10 (Houston inventory server) to 10.20.20.11 (Brno workstation), and an outbound type 0 reply with reversed addresses. The Houston server's inbound details show the returning type 0 reply. The Event List labels the completed exchange ICMP, while later separate IPSec events are also visible; the earlier dropped ESP capture is not presented as the successful packet's encryption proof. The active VPN SAs and paired counters documented above supply the separate encryption validation.
+
 ## Evidence walkthrough
+
+All captures are user-supplied. Failed and intermediate events are retained alongside successful results.
 
 ### 01. Houston router interfaces and routing baseline
 
 <img src="screenshots/01-houston-router-interfaces-and-routing-baseline.png" alt="Houston router interfaces and routing baseline" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 02. Brno router interfaces and routing baseline
 
 <img src="screenshots/02-brno-router-interfaces-and-routing-baseline.png" alt="Brno router interfaces and routing baseline" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 03. Brno security package disabled
 
 <img src="screenshots/03-brno-security-package-disabled.png" alt="Brno security package disabled" width="100%">
 
-Existing Brno router security package disabled.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 04. Houston crypto commands before security package
 
 <img src="screenshots/04-houston-crypto-commands-before-security-package.png" alt="Houston crypto commands before security package" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 05. Houston security package disabled
 
 <img src="screenshots/05-houston-security-package-disabled.png" alt="Houston security package disabled" width="100%">
 
-Existing Houston router security package disabled.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 06. Brno vpn commands still unavailable after reload
 
 <img src="screenshots/06-brno-vpn-commands-still-unavailable-after-reload.png" alt="Brno vpn commands still unavailable after reload" width="100%">
 
-Confirmed reload did not expose VPN commands on the original Brno router.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 07. Packet tracer version 9 0 0 0810
 
 <img src="screenshots/07-packet-tracer-version-9-0-0-0810.png" alt="Packet tracer version 9 0 0 0810" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 08. Fresh 2911 security package license prompt
 
 <img src="screenshots/08-fresh-2911-security-package-license-prompt.png" alt="Fresh 2911 security package license prompt" width="100%">
 
-Fresh 2911 shows the simulated licence acceptance prompt absent from the original router.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 09. Fresh 2911 vpn commands available after activation
 
 <img src="screenshots/09-fresh-2911-vpn-commands-available-after-activation.png" alt="Fresh 2911 vpn commands available after activation" width="100%">
 
-Fresh router exposes isakmp, ipsec and map after activation.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 10. Houston dedicated vpn router crypto support
 
 <img src="screenshots/10-houston-dedicated-vpn-router-crypto-support.png" alt="Houston dedicated vpn router crypto support" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 11. Brno local transit ping after port correction
 
 <img src="screenshots/11-brno-local-transit-ping-after-port-correction.png" alt="Brno local transit ping after port correction" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 12. Houston local transit ping success
 
 <img src="screenshots/12-houston-local-transit-ping-success.png" alt="Houston local transit ping success" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 13. Brno provider gateway ping success
 
 <img src="screenshots/13-brno-provider-gateway-ping-success.png" alt="Brno provider gateway ping success" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 14. Houston provider gateway ping success
 
 <img src="screenshots/14-houston-provider-gateway-ping-success.png" alt="Houston provider gateway ping success" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 15. Provider wan topology before vpn
 
 <img src="screenshots/15-provider-wan-topology-before-vpn.png" alt="Provider wan topology before vpn" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 16. Brno to houston wan endpoint ping
 
 <img src="screenshots/16-brno-to-houston-wan-endpoint-ping.png" alt="Brno to houston wan endpoint ping" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 17. Houston to brno wan endpoint ping
 
 <img src="screenshots/17-houston-to-brno-wan-endpoint-ping.png" alt="Houston to brno wan endpoint ping" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 18. Simulator supported diffie hellman groups
 
 <img src="screenshots/18-simulator-supported-diffie-hellman-groups.png" alt="Simulator supported diffie hellman groups" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 19. Brno ike phase1 policy
 
 <img src="screenshots/19-brno-ike-phase1-policy.png" alt="Brno ike phase1 policy" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 20. Houston ike phase1 policy
 
 <img src="screenshots/20-houston-ike-phase1-policy.png" alt="Houston ike phase1 policy" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 21. Houston crypto map attached to wan
 
 <img src="screenshots/21-houston-crypto-map-attached-to-wan.png" alt="Houston crypto map attached to wan" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 22. Brno crypto map attached to wan
 
 <img src="screenshots/22-brno-crypto-map-attached-to-wan.png" alt="Brno crypto map attached to wan" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 23. Brno inventory initial vpn pings time out
 
 <img src="screenshots/23-brno-inventory-initial-vpn-pings-time-out.png" alt="Brno inventory initial vpn pings time out" width="100%">
 
-Initial workstation inventory pings failed.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 24. Brno empty vpn sa missing wan peer route
 
 <img src="screenshots/24-brno-empty-vpn-sa-missing-wan-peer-route.png" alt="Brno empty vpn sa missing wan peer route" width="100%">
 
-Brno diagnostic snapshot has no active SAs and lacks a WAN peer route.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 25. Houston empty vpn sa missing wan peer route
 
 <img src="screenshots/25-houston-empty-vpn-sa-missing-wan-peer-route.png" alt="Houston empty vpn sa missing wan peer route" width="100%">
 
-Houston diagnostic snapshot also lacks a WAN peer route.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 26. Brno wan peer reachable after route restoration
 
 <img src="screenshots/26-brno-wan-peer-reachable-after-route-restoration.png" alt="Brno wan peer reachable after route restoration" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 27. Wan peer ping from houston office router
 
 <img src="screenshots/27-wan-peer-ping-from-houston-office-router.png" alt="Wan peer ping from houston office router" width="100%">
 
-This WAN ping was run from the Houston office router, not its VPN endpoint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 28. Brno inventory pings still time out
 
 <img src="screenshots/28-brno-inventory-pings-still-time-out.png" alt="Brno inventory pings still time out" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 29. Houston vpn routes present ike table empty
 
 <img src="screenshots/29-houston-vpn-routes-present-ike-table-empty.png" alt="Houston vpn routes present ike table empty" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 30. Brno workstation missing default gateway
 
 <img src="screenshots/30-brno-workstation-missing-default-gateway.png" alt="Brno workstation missing default gateway" width="100%">
 
-Workstation has a valid local address but default gateway is zero.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 31. Brno running config missing ike policy and key
 
 <img src="screenshots/31-brno-running-config-missing-ike-policy-and-key.png" alt="Brno running config missing ike policy and key" width="100%">
 
-Brno running config contains IPsec settings but no IKE policy or key.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 32. Houston ipsec transform and map config excerpt
 
 <img src="screenshots/32-houston-ipsec-transform-and-map-config-excerpt.png" alt="Houston ipsec transform and map config excerpt" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 33. Brno inventory ping success after ike restoration
 
 <img src="screenshots/33-brno-inventory-ping-success-after-ike-restoration.png" alt="Brno inventory ping success after ike restoration" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 34. Brno ipsec encrypt decrypt counters first success
 
 <img src="screenshots/34-brno-ipsec-encrypt-decrypt-counters-first-success.png" alt="Brno ipsec encrypt decrypt counters first success" width="100%">
 
-Initial nonzero crypto counters still had zero SPI and blank ESP sections; follow-up verification was required.
+Initial nonzero counters had zero SPI and blank ESP sections; later live state was verified.
 
 ### 35. Brno active ike esp and increasing ipsec counters
 
 <img src="screenshots/35-brno-active-ike-esp-and-increasing-ipsec-counters.png" alt="Brno active ike esp and increasing ipsec counters" width="100%">
 
-Brno now shows active IKE/ESP state and rising counters, resolving the earlier incomplete status.
+Brno active IKE/ESP state and increasing counters.
 
 ### 36. Houston active ike esp and matching ipsec counters
 
 <img src="screenshots/36-houston-active-ike-esp-and-matching-ipsec-counters.png" alt="Houston active ike esp and matching ipsec counters" width="100%">
 
-Houston active SAs and counters corroborate Brno encryption/decryption.
+Houston active IKE/ESP state and matching peer counters.
 
 ### 37. Brno inventory dns resolution over vpn
 
 <img src="screenshots/37-brno-inventory-dns-resolution-over-vpn.png" alt="Brno inventory dns resolution over vpn" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 38. Brno inventory http by hostname over vpn
 
 <img src="screenshots/38-brno-inventory-http-by-hostname-over-vpn.png" alt="Brno inventory http by hostname over vpn" width="100%">
 
-Actual configuration or test evidence captured during this sprint.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 39. Brno camera and iot server outside routed vpn scope
 
 <img src="screenshots/39-brno-camera-and-iot-server-outside-routed-vpn-scope.png" alt="Brno camera and iot server outside routed vpn scope" width="100%">
 
-Negative tests return unreachable from the Brno gateway; these are scope checks rather than specific ACL-denial proof.
+Scope tests fail at Brno gateway; not evidence of a specific Houston ACL denial.
 
 ### 40. Guest isolation preserved after vpn
 
 <img src="screenshots/40-guest-isolation-preserved-after-vpn.png" alt="Guest isolation preserved after vpn" width="100%">
 
-Guest isolation remains effective after adding intersite connectivity.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
 
 ### 41. Final site to site vpn topology
 
 <img src="screenshots/41-final-site-to-site-vpn-topology.png" alt="Final site to site vpn topology" width="100%">
 
-Final topology includes two dedicated VPN routers and the simulated provider.
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
+
+### 42. Simulation brno inbound esp encrypted packet
+
+<img src="screenshots/42-simulation-brno-inbound-esp-encrypted-packet.png" alt="Simulation brno inbound esp encrypted packet" width="100%">
+
+Early captured ESP arrival shows outer VPN addresses and encrypted data. This packet was subsequently shown to drop.
+
+### 43. Simulation brno vpn inbound osi view
+
+<img src="screenshots/43-simulation-brno-vpn-inbound-osi-view.png" alt="Simulation brno vpn inbound osi view" width="100%">
+
+Actual configuration or test capture; the troubleshooting narrative distinguishes intermediate and final states.
+
+### 44. Simulation brno esp drop no matching spi
+
+<img src="screenshots/44-simulation-brno-esp-drop-no-matching-spi.png" alt="Simulation brno esp drop no matching spi" width="100%">
+
+Explicit ESP drop because no matching SPI was found. Root cause remains unproven.
+
+### 45. Realtime brno to houston ping after spi drop
+
+<img src="screenshots/45-realtime-brno-to-houston-ping-after-spi-drop.png" alt="Realtime brno to houston ping after spi drop" width="100%">
+
+Fresh Brno-to-Houston realtime ping succeeds on repeat after the simulation drop.
+
+### 46. Realtime houston to brno ping success
+
+<img src="screenshots/46-realtime-houston-to-brno-ping-success.png" alt="Realtime houston to brno ping success" width="100%">
+
+Fresh Houston-to-Brno realtime ping succeeds.
+
+### 47. Simulation houston to brno request and return path
+
+<img src="screenshots/47-simulation-houston-to-brno-request-and-return-path.png" alt="Simulation houston to brno request and return path" width="100%">
+
+Fresh Simulation Event List shows request delivery to Brno PC and return to Houston server.
+
+### 48. Simulation brno pc receives echo and generates reply
+
+<img src="screenshots/48-simulation-brno-pc-receives-echo-and-generates-reply.png" alt="Simulation brno pc receives echo and generates reply" width="100%">
+
+Brno PC receives ICMP type 8 and generates type 0 with reversed inner addresses.
+
+### 49. Simulation houston server receives brno echo reply
+
+<img src="screenshots/49-simulation-houston-server-receives-brno-echo-reply.png" alt="Simulation houston server receives brno echo reply" width="100%">
+
+Houston server receives ICMP type 0 from Brno workstation, completing the round trip.
 
 ## Screenshot index
 
@@ -368,3 +424,11 @@ Final topology includes two dedicated VPN routers and the simulated provider.
 | 39 | [Brno camera and iot server outside routed vpn scope](screenshots/39-brno-camera-and-iot-server-outside-routed-vpn-scope.png) |
 | 40 | [Guest isolation preserved after vpn](screenshots/40-guest-isolation-preserved-after-vpn.png) |
 | 41 | [Final site to site vpn topology](screenshots/41-final-site-to-site-vpn-topology.png) |
+| 42 | [Simulation brno inbound esp encrypted packet](screenshots/42-simulation-brno-inbound-esp-encrypted-packet.png) |
+| 43 | [Simulation brno vpn inbound osi view](screenshots/43-simulation-brno-vpn-inbound-osi-view.png) |
+| 44 | [Simulation brno esp drop no matching spi](screenshots/44-simulation-brno-esp-drop-no-matching-spi.png) |
+| 45 | [Realtime brno to houston ping after spi drop](screenshots/45-realtime-brno-to-houston-ping-after-spi-drop.png) |
+| 46 | [Realtime houston to brno ping success](screenshots/46-realtime-houston-to-brno-ping-success.png) |
+| 47 | [Simulation houston to brno request and return path](screenshots/47-simulation-houston-to-brno-request-and-return-path.png) |
+| 48 | [Simulation brno pc receives echo and generates reply](screenshots/48-simulation-brno-pc-receives-echo-and-generates-reply.png) |
+| 49 | [Simulation houston server receives brno echo reply](screenshots/49-simulation-houston-server-receives-brno-echo-reply.png) |
